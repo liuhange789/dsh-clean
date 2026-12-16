@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-clean
+      name: "@liuhange/dsh-clean"

@@ -1,0 +1,40 @@
+{
+  "name": "@liuhange/dsh-clean",
+  "displayName": {
+    "en": "Clean Room",
+    "zh": "瘦身清理"
+  },
+  "tagline": {
+    "en": "Reclaim the disk your plugins left behind: old generations, duplicate node_modules, caches, logs and oversized session files, with the space each one holds.",
+    "zh": "插件留下的旧版本和缓存，一次看清"
+  },
+  "description": {
+    "en": "Reclaim the disk your plugins left behind: old generations, duplicate node_modules, caches, logs and oversized session files, with the space each one holds. Dry-run by default, recycle bin with one-command restore, projects never touched.",
+    "zh": "把插件留下的垃圾清出来：旧 generation、重复 node_modules、缓存、日志、超大会话文件，每一项都标出占多少空间。默认 dry-run，删除进回收站且一条命令可恢复，项目文件不碰。"
+  },
+  "tags": [
+    "dsh",
+    "cleanup",
+    "disk",
+    "storage",
+    "maintenance"
+  ],
+  "tools": [
+    "clean_scan",
+    "clean_apply",
+    "clean_restore"
+  ],
+  "commands": [
+    "clean-scan",
+    "clean-apply",
+    "clean-restore"
+  ],
+  "install": "dsh plugin --profile web add @liuhange/dsh-clean",
+  "compat": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0",
+    "node": ">=20",
+    "l5": true
+  },
+  "license": "MIT",
+  "price": 0
+}

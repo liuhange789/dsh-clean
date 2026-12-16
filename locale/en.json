@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Clean Room",
+    "description": "Reclaim the disk your plugins left behind: old generations, duplicate node_modules, caches, logs and oversized session files, with the space each one holds. Dry-run by default, recycle bin with one-command restore, projects never touched."
+  }
+}
