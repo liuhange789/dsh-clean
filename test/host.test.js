@@ -65,7 +65,13 @@ test('scan → dry-run → apply → restore round-trips a directory', async () 
     const dry = await state.tools.get('clean_apply').execute({ ids: [id], confirmToken: token }, {})
     assert.match(dry, /dry-run/i)
 
-    const applied = await state.tools.get('clean_apply').execute({ ids: [id], confirmToken: token, commit: true }, {})
+    // A commit without host/user approval must stay dry-run: the scan token
+    // alone is not an authorization to move files.
+    const pending = await state.tools.get('clean_apply').execute({ ids: [id], confirmToken: token, commit: true }, {})
+    assert.match(pending, /Needs approval before moving/)
+    await stat(path.join(home, 'profiles', 'web', '.generations', 'gen-1'))
+
+    const applied = await state.tools.get('clean_apply').execute({ ids: [id], confirmToken: token, commit: true, approved: true }, {})
     assert.match(applied, /recycle bin/i)
     const restoreId = /\/clean-restore (\S+)/.exec(applied)[1]
     await assert.rejects(stat(path.join(home, 'profiles', 'web', '.generations', 'gen-1')))
